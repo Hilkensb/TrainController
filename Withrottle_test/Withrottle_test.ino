@@ -12,18 +12,19 @@ const char* TURNOUT_NAME = "LT1";  // exact system name from JMRI Turnout Table
 WiFiClient TcpClient;
 WiThrottleProtocol wt;
 
-// class MyDelegate : public WiThrottleProtocolDelegate {
-//   void receivedVersion(String version) override {
-//     Serial.println("Server WiThrottle v" + version);
-//   }
-//   void receivedRosterEntry(int idx, String name, int addr, char len) override {
-//     Serial.printf("  Roster[%d]: %s (%c%d)\n", idx, name.c_str(), len, addr);
-//   }
-//   void receivedTurnoutEntry(int idx, String sysName, String userName, int state) override {
-//     Serial.printf("  Turnout[%d]: %s (%s) state=%d\n", idx, sysName.c_str(), userName.c_str(), state);
-//   }
-// };
-// MyDelegate myDelegate;
+// can be an empty class but has to be created and instancied even empty because NULL raises error
+class MyDelegate : public WiThrottleProtocolDelegate {
+  void receivedVersion(String version) override {
+    Serial.println("Server WiThrottle v" + version);
+  }
+  void receivedRosterEntry(int idx, String name, int addr, char len) override {
+    Serial.printf("  Roster[%d]: %s (%c%d)\n", idx, name.c_str(), len, addr);
+  }
+  void receivedTurnoutEntry(int idx, String sysName, String userName, int state) override {
+    Serial.printf("  Turnout[%d]: %s (%s) state=%d\n", idx, sysName.c_str(), userName.c_str(), state);
+  }
+};
+MyDelegate myDelegate;
 
 void connectWiThrottle() {
   Serial.printf("Connecting to WiThrottle %s:%d ...\n", WT_HOST, WT_PORT);
@@ -42,7 +43,7 @@ void connectWiThrottle() {
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
-  //  wt.setDelegate(&myDelegate);
+  wt.setDelegate(&myDelegate);
   wt.setLogStream(&Serial);
   wt.setLogLevel(1);  // 0 = off, 1 = basic, 2 = verbose
 

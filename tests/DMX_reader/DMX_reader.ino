@@ -27,7 +27,7 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   dmx_packet_t packet;
-  // if packet is received then read the data for all channels till DMX_VDCP174_NB_CHANNELS
+  // if packet is received then read the data for all ch/home/boris/Desktop/TrainController/tests/DMX_reader_latest_esp_toolchain/DMX_reader_latest_esp_toolchain.inoannels till DMX_VDCP174_NB_CHANNELS
   if (dmx_receive(DMX_PORT, &packet, pdMS_TO_TICKS(100))) {
     if (!packet.err) {
       dmx_read(DMX_PORT, dmxData, packet.size);

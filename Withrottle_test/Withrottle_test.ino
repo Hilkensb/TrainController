@@ -82,23 +82,33 @@ void loop() {
     String line = Serial.readStringUntil('\n');
     line.trim();
     if (line.length() == 0) return;
+    Serial.println("> " + line);
 
     if (line.startsWith("s ")) {
       int spd = constrain(line.substring(2).toInt(), 0, 126);
       wt.setSpeed('0', spd);
+      Serial.printf("  -> Speed set to %d\n", spd);
     } else if (line == "e") {
       wt.emergencyStop('0');
+      Serial.println("  -> Emergency STOP");
     } else if (line == "f") {
       wt.setDirection('0', Forward);
+      Serial.println("  -> Direction: Forward");
     } else if (line == "r") {
       wt.setDirection('0', Reverse);
+      Serial.println("  -> Direction: Reverse");
     } else if (line == "l") {
       wt.setFunction('0', 0, true);
       wt.setFunction('0', 0, false);
+      Serial.println("  -> Toggle headlights (F0)");
     } else if (line == "t") {
       wt.setTurnout(TURNOUT_NAME, TurnoutThrow);
+      Serial.printf("  -> Turnout %s: Thrown\n", TURNOUT_NAME);
     } else if (line == "c") {
       wt.setTurnout(TURNOUT_NAME, TurnoutClose);
+      Serial.printf("  -> Turnout %s: Closed\n", TURNOUT_NAME);
+    } else {
+      Serial.println("  -> Unknown command");
     }
   }
 }

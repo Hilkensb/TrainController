@@ -50,6 +50,9 @@ void setup() {
 
   Serial.printf("Connecting to WiFi %s ", WIFI_SSID);
   WiFi.mode(WIFI_STA);
+  //disable sleep
+  WiFi.setSleep(false);
+  //connect to AP
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   while (WiFi.status() != WL_CONNECTED) {
     delay(300);
@@ -57,6 +60,8 @@ void setup() {
   }
 
   Serial.printf("\nWiFi OK, IP: %s\n", WiFi.localIP().toString().c_str());
+  //wait for init wifi to be prorpely done and connect with IP stack updated.
+  delay(500);
 
   connectWiThrottle();
 

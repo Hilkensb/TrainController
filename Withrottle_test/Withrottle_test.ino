@@ -75,6 +75,13 @@ void setup() {
 
 
 void loop() {
+
+if (!TcpClient.connected()) {
+    delay(2000);
+    connectWiThrottle();
+    return;
+  }
+
   // put your main code here, to run repeatedly:
   wt.check();  // handles incoming messages & heartbeat automatically
 

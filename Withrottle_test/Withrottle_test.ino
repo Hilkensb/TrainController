@@ -45,7 +45,7 @@ void setup() {
   Serial.begin(115200);
   wt.setDelegate(&myDelegate);
   wt.setLogStream(&Serial);
-  wt.setLogLevel(1);  // 0 = off, 1 = basic, 2 = verbose
+  wt.setLogLevel(0);  // 0 = off, 1 = basic, 2 = verbose
 
 
   Serial.printf("Connecting to WiFi %s ", WIFI_SSID);
